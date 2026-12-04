@@ -1,6 +1,6 @@
 # Cross-Fine-Tune Adapter Transfer
 
-### Reusing a Qwen3.8-Flash-Next adapter on the Swift fine-tune, evaluated on GPQA Diamond
+### Reusing a Qwen3.8-Flash-Next looped adapter on the Swift fine-tune, evaluated on GPQA Diamond
 
 **Author:** Patryk Gumny  
 **Date:** 2026-12-04  
@@ -13,7 +13,7 @@
 
 Can an adapter trained for a base model be applied to a different fine-tune of the same model family without retraining, and does it retain its intended effect?
 
-This study evaluated a 268 MiB adapter trained for Qwen3.8-Flash-Next, applied unchanged to the **Swift** fine-tune. The primary comparison is Swift base versus Swift + adapter; Qwen base and Qwen + adapter are reference controls. All four arms answered the same 198 GPQA Diamond questions with thinking enabled, temperature 0, one epoch and a 16K output ceiling.
+This study evaluated a 268 MiB looped adapter trained for Qwen3.8-Flash-Next, applied unchanged to the **Swift** fine-tune. The primary comparison is Swift base versus Swift + adapter; Qwen base and Qwen + adapter are reference controls. All four arms answered the same 198 GPQA Diamond questions with thinking enabled, temperature 0, one epoch and a 16K output ceiling.
 
 Swift + adapter reached **89.4%** (177/198), compared with **86.4%** (171/198) for Swift base. The adapter therefore improved the Swift fine-tune by **+3.0 percentage points** while reducing mean thinking tokens by **13.4%** (4,230 → 3,664). Against the Qwen base reference, Swift + adapter was **1.0 point lower** while using **33.8% fewer mean thinking tokens** and **63.1% fewer median thinking tokens**.
 
@@ -29,7 +29,7 @@ The practical question is:
 
 > If an adapter was trained for the base model, can it be used on a different fine-tune of that model without retraining, and does it still improve the model?
 
-This report focuses on **Swift + adapter**. The Qwen arms are controls: Qwen base establishes the reference ceiling, and Qwen + adapter shows the adapter’s effect on the checkpoint family it was trained for.
+This report focuses on **Swift + adapter**, using the [Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) adapter. The Qwen arms are controls: Qwen base establishes the reference ceiling, and Qwen + adapter shows the adapter's effect on the checkpoint family it was trained for.
 
 ---
 
@@ -37,13 +37,15 @@ This report focuses on **Swift + adapter**. The Qwen arms are controls: Qwen bas
 
 ### 2.1 Adapter
 
+- Type: looped / recurrent-depth adapter
+- Source: [alesha-pro/Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next)
 - File: `ckpt_final.safetensors`
 - Size: 280,990,961 bytes (~268 MiB)
 - SHA-256: `021B46C882468BD623B81A887EBD3ED2DCBC4C3A00A53E1EBB3B7C1D21230602`
 - Trained for: Qwen3.8-Flash-Next
 - Applied unchanged to Swift; no Swift-specific training, fine-tuning or layer replacement
 
-The adapter is used with two recurrent passes. Base arms use one pass. The adapter does not change tokenizer, vocabulary, quantization format, router top-k, sampler or acceptance policy.
+This is a looped, recurrent-depth adapter: it is applied over two recurrent passes. Base arms use one pass. The adapter does not change tokenizer, vocabulary, quantization format, router top-k, sampler or acceptance policy.
 
 ### 2.2 Checkpoints
 
@@ -315,7 +317,7 @@ Windows 11 26100, i9-14900K, 64 GB, RX 7900 XTX 24 GB, ROCm 10.2.0a20260930, cla
 
 ## 9. Conclusion
 
-A loop adapter trained for Qwen3.8-Flash-Next ran on the Swift fine-tune without retraining and without breaking. On all 198 GPQA Diamond questions it:
+A looped adapter trained for Qwen3.8-Flash-Next ran on the Swift fine-tune without retraining and without breaking. On all 198 GPQA Diamond questions it:
 
 - produced coherent answers;
 - improved Swift base by **+3.0 accuracy points**;
