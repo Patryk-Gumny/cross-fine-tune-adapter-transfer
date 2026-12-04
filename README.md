@@ -69,7 +69,8 @@ GPQA Diamond is not redistributed here. Obtain it from the original authors and 
 
 The engine used for all four arms is the author's AMD fork of Strata:
 
-- Repository: `strata_amd_loops`
+- Repository: [Patryk-Gumny/strata_amd_loops](https://github.com/Patryk-Gumny/strata_amd_loops)
+- Upstream engine: [Niko1221/Strata](https://github.com/Niko1221/Strata)
 - Base engine: Strata 0.1.70
 - Target: AMD RDNA3 / RDNA3.5, `gfx1100` and `gfx1151`
 - Validated on Windows 11, RX 7900 XTX 24 GB, ROCm 10.2.0a20260930

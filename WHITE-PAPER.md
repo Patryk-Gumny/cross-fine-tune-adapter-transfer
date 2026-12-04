@@ -65,7 +65,7 @@ All four arms used the same runtime settings on the same machine. No model weigh
 | ROCm | TheRock 10.2.0a20260930, clang 24.0.0git |
 | Runtime | Strata AMD Loops (author's optimized AMD fork) |
 
-**Strata AMD Loops is the author's optimized fork of Strata that adds AMD support for adapters.** It was used for all four arms; the adapter, base model, tokenizer, sampler, acceptance policy and benchmark prompts were unchanged.
+**[Strata AMD Loops](https://github.com/Patryk-Gumny/strata_amd_loops) is the author's optimized fork of [Strata](https://github.com/Niko1221/Strata) that adds AMD support for adapters.** It was used for all four arms; the adapter, base model, tokenizer, sampler, acceptance policy and benchmark prompts were unchanged.
 
 ---
 
@@ -301,7 +301,7 @@ If a base-model adapter is to be used on a fine-tune:
 - `scripts/gpqa_strata.py` — local runner
 - `scripts/analyze_gpqa.py` — aggregation
 - `scripts/make_gpqa_charts.py` — chart generation
-- `strata_amd_loops` — companion repository with the AMD engine source
+- [strata_amd_loops](https://github.com/Patryk-Gumny/strata_amd_loops) — companion repository with the AMD engine source
 
 ### 8.2 Privacy
 
