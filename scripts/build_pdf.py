@@ -2,6 +2,7 @@
 """Build the paper PDF from WHITE-PAPER.md using the local Chrome install."""
 from __future__ import annotations
 
+import argparse
 import html
 import os
 import re
@@ -24,27 +25,27 @@ CSS = r"""
 html { color: #1f2937; }
 body {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 10.5pt;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10.4pt;
   line-height: 1.55;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
 h1, h2, h3, h4 {
   font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
-  color: #111827;
-  line-height: 1.2;
+  color: #111111;
+  line-height: 1.25;
 }
 h2 {
-  margin: 20pt 0 8pt;
-  padding-bottom: 4pt;
-  border-bottom: 1.2pt solid #1f2937;
-  font-size: 16pt;
+  margin: 18pt 0 7pt;
+  padding-bottom: 3pt;
+  border-bottom: 0.6pt solid #d1d5db;
+  font-size: 15pt;
   break-after: avoid;
 }
 h3 {
-  margin: 15pt 0 6pt;
-  font-size: 12pt;
+  margin: 13pt 0 5pt;
+  font-size: 11.5pt;
   break-after: avoid;
 }
 h4 {
@@ -63,11 +64,11 @@ hr {
   margin: 16pt 0;
 }
 blockquote {
-  margin: 10pt 0 12pt;
-  padding: 8pt 12pt;
-  border-left: 3pt solid #0f766e;
-  background: #f0fdfa;
-  color: #134e4a;
+  margin: 8pt 0 10pt;
+  padding: 6pt 10pt;
+  border-left: 2pt solid #9ca3af;
+  background: #f9fafb;
+  color: #333333;
 }
 code {
   font-family: Consolas, "Courier New", monospace;
@@ -97,19 +98,19 @@ table {
 }
 thead { display: table-header-group; }
 th {
-  background: #111827;
-  color: #ffffff;
+  background: #f3f4f6;
+  color: #111111;
   font-weight: 600;
   text-align: left;
   padding: 5pt 6pt;
-  border: 0.5pt solid #111827;
+  border: 0.5pt solid #9ca3af;
 }
 td {
   padding: 4.5pt 6pt;
-  border: 0.5pt solid #d1d5db;
+  border: 0.5pt solid #c7c7c7;
   vertical-align: top;
 }
-tbody tr:nth-child(even) { background: #f9fafb; }
+tbody tr:nth-child(even) { background: #fafafa; }
 figure {
   margin: 12pt 0 16pt;
   text-align: center;
@@ -126,47 +127,35 @@ figcaption {
   font-size: 8.5pt;
   color: #4b5563;
 }
-.cover {
-  min-height: 244mm;
-  padding-top: 58mm;
+.title-block {
+  margin: 0 0 16pt;
+  padding-bottom: 10pt;
+  border-bottom: 1.2pt solid #111111;
   text-align: left;
-  break-after: page;
 }
-.cover .kicker {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 9pt;
-  letter-spacing: 1.6pt;
+.title-block .label {
+  font-size: 8.5pt;
+  letter-spacing: 1.2pt;
   text-transform: uppercase;
-  color: #0f766e;
-  margin-bottom: 12pt;
+  color: #555555;
+  margin-bottom: 8pt;
 }
-.cover h1 {
-  max-width: 158mm;
-  margin: 0 0 12pt;
-  font-size: 30pt;
-  letter-spacing: -0.5pt;
+.title-block h1 {
+  margin: 0 0 7pt;
+  font-size: 24pt;
 }
-.cover .subtitle {
-  max-width: 156mm;
-  margin: 0 0 34pt;
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 14pt;
+.title-block .subtitle {
+  margin: 0 0 14pt;
+  font-size: 12.5pt;
   line-height: 1.35;
-  color: #374151;
+  color: #333333;
 }
-.cover .meta {
-  font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 10.5pt;
-  line-height: 1.8;
-  color: #374151;
+.title-block .meta {
+  font-size: 9.5pt;
+  line-height: 1.65;
+  color: #333333;
 }
-.cover .meta strong { color: #111827; }
-.cover .rule {
-  width: 46mm;
-  height: 2pt;
-  background: #0f766e;
-  margin: 26pt 0;
-}
+.title-block .meta strong { color: #111111; }
 .appendix { break-before: page; }
 """
 
@@ -208,7 +197,7 @@ def split_front_matter(text: str) -> tuple[dict[str, str], str]:
     return {"title": title, "subtitle": subtitle, **meta}, "\n".join(lines[body_start:])
 
 
-def cover_html(front: dict[str, str]) -> str:
+def title_block_html(front: dict[str, str]) -> str:
     meta_lines = []
     for key in ("Author", "Date", "Status", "Data"):
         value = front.get(key)
@@ -223,11 +212,10 @@ def cover_html(front: dict[str, str]) -> str:
         else ""
     )
     return (
-        '<section class="cover">'
-        '<div class="kicker">Preprint &middot; Technical Report</div>'
+        '<section class="title-block">'
+        '<div class="label">White Paper</div>'
         f'<h1>{html.escape(front.get("title", "Paper"))}</h1>'
         f"{subtitle}"
-        '<div class="rule"></div>'
         f'<div class="meta">{"".join(meta_lines)}</div>'
         "</section>"
     )
@@ -249,6 +237,20 @@ def images_to_figures(body: str) -> str:
     return pattern.sub(repl, body)
 
 
+def hide_empty_table_headers(body: str) -> str:
+    def repl(match: re.Match[str]) -> str:
+        table = match.group(0)
+        thead = re.search(r"<thead>.*?</thead>", table, re.DOTALL)
+        if not thead:
+            return table
+        cells = re.findall(r"<th[^>]*>(.*?)</th>", thead.group(0), re.DOTALL)
+        if cells and all(not re.sub(r"<[^>]+>", "", cell).strip() for cell in cells):
+            return table.replace(thead.group(0), "")
+        return table
+
+    return re.sub(r"<table>.*?</table>", repl, body, flags=re.DOTALL)
+
+
 def mark_appendix(body: str) -> str:
     return re.sub(r"<h2>(Appendix\b[^<]*)</h2>", r'<h2 class="appendix">\1</h2>', body)
 
@@ -262,6 +264,7 @@ def build_html() -> str:
         output_format="html5",
     )
     body = images_to_figures(body)
+    body = hide_empty_table_headers(body)
     body = mark_appendix(body)
     base = ROOT.as_uri().rstrip("/") + "/"
     return f"""<!doctype html>
@@ -275,7 +278,7 @@ def build_html() -> str:
 <style>{CSS}</style>
 </head>
 <body>
-{cover_html(front)}
+{title_block_html(front)}
 {body}
 </body>
 </html>
@@ -283,10 +286,16 @@ def build_html() -> str:
 
 
 def main() -> int:
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, default=OUTPUT, help="output PDF path")
+    args = parser.parse_args()
+    output = args.out.resolve()
+
+    output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="paper-pdf-") as tmp:
         tmp_dir = Path(tmp)
         html_path = tmp_dir / "paper.html"
+        pdf_path = tmp_dir / "paper.pdf"
         profile = tmp_dir / "chrome-profile"
         html_path.write_text(build_html(), encoding="utf-8")
 
@@ -299,17 +308,24 @@ def main() -> int:
             "--allow-file-access-from-files",
             "--no-pdf-header-footer",
             f"--user-data-dir={profile}",
-            f"--print-to-pdf={OUTPUT}",
+            f"--print-to-pdf={pdf_path}",
             html_path.as_uri(),
         ]
         result = subprocess.run(command, capture_output=True, text=True, timeout=180)
-        if result.returncode != 0 or not OUTPUT.exists():
+        if result.returncode != 0 or not pdf_path.exists():
             print(result.stdout)
             print(result.stderr)
             raise SystemExit(f"PDF generation failed (exit {result.returncode})")
 
-    size_kb = OUTPUT.stat().st_size / 1024
-    print(f"wrote {OUTPUT} ({size_kb:.0f} KB)")
+        try:
+            output.write_bytes(pdf_path.read_bytes())
+        except PermissionError as exc:
+            raise SystemExit(
+                f"cannot write {output}: close the PDF viewer and run again"
+            ) from exc
+
+    size_kb = output.stat().st_size / 1024
+    print(f"wrote {output} ({size_kb:.0f} KB)")
     return 0
 
 
