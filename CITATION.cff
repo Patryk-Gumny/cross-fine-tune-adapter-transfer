@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it as below."
+title: "Cross-Fine-Tune Adapter Transfer: Reusing a Qwen3.8-Flash-Next Adapter on the Swift Fine-Tune"
+abstract: "GPQA Diamond evaluation of a 268 MiB loop adapter trained for Qwen3.8-Flash-Next and applied unchanged to the Swift fine-tune, with Qwen base and Qwen plus adapter as controls."
+authors:
+  - family-names: "Gumny"
+    given-names: "Patryk"
+date-released: "2026-12-04"
+license: "MIT"
+type: "report"

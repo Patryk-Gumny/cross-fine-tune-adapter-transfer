@@ -1,0 +1,170 @@
+{
+  "qwen-base": {
+    "arm": "qwen-base",
+    "total": 198,
+    "completed": 198,
+    "errors": 0,
+    "correct": 179,
+    "accuracy": 0.9040404040404041,
+    "parse_failures": 0,
+    "empty_answers": 0,
+    "thinking_sum": 1096525,
+    "thinking_mean": 5538.00505050505,
+    "thinking_p50": 3976,
+    "thinking_p95": 12305,
+    "response_sum": 42278,
+    "response_mean": 213.5252525252525,
+    "response_p50": 195,
+    "response_p95": 438,
+    "decode_p50": 81.5,
+    "decode_p95": 91.4,
+    "prefill_p50": 247.0,
+    "prefill_p95": 354.0,
+    "finish_reasons": {
+      "stop": 198
+    },
+    "domains": {
+      "Physics": {
+        "correct": 83,
+        "total": 86,
+        "accuracy": 0.9651162790697675
+      },
+      "Chemistry": {
+        "correct": 81,
+        "total": 93,
+        "accuracy": 0.8709677419354839
+      },
+      "Biology": {
+        "correct": 15,
+        "total": 19,
+        "accuracy": 0.7894736842105263
+      }
+    }
+  },
+  "qwen-adapter": {
+    "arm": "qwen-adapter",
+    "total": 198,
+    "completed": 198,
+    "errors": 0,
+    "correct": 176,
+    "accuracy": 0.8888888888888888,
+    "parse_failures": 0,
+    "empty_answers": 0,
+    "thinking_sum": 907041,
+    "thinking_mean": 4581.015151515152,
+    "thinking_p50": 2355,
+    "thinking_p95": 12305,
+    "response_sum": 44141,
+    "response_mean": 222.93434343434345,
+    "response_p50": 198,
+    "response_p95": 451,
+    "decode_p50": 59.8,
+    "decode_p95": 66.5,
+    "prefill_p50": 179.8,
+    "prefill_p95": 281.8,
+    "finish_reasons": {
+      "stop": 198
+    },
+    "domains": {
+      "Physics": {
+        "correct": 84,
+        "total": 86,
+        "accuracy": 0.9767441860465116
+      },
+      "Chemistry": {
+        "correct": 76,
+        "total": 93,
+        "accuracy": 0.8172043010752689
+      },
+      "Biology": {
+        "correct": 16,
+        "total": 19,
+        "accuracy": 0.8421052631578947
+      }
+    }
+  },
+  "swift-base": {
+    "arm": "swift-base",
+    "total": 198,
+    "completed": 198,
+    "errors": 0,
+    "correct": 171,
+    "accuracy": 0.8636363636363636,
+    "parse_failures": 0,
+    "empty_answers": 0,
+    "thinking_sum": 837441,
+    "thinking_mean": 4229.5,
+    "thinking_p50": 2250,
+    "thinking_p95": 12305,
+    "response_sum": 44333,
+    "response_mean": 223.90404040404042,
+    "response_p50": 198,
+    "response_p95": 446,
+    "decode_p50": 85.5,
+    "decode_p95": 96.4,
+    "prefill_p50": 254.0,
+    "prefill_p95": 371.9,
+    "finish_reasons": {
+      "stop": 198
+    },
+    "domains": {
+      "Physics": {
+        "correct": 81,
+        "total": 86,
+        "accuracy": 0.9418604651162791
+      },
+      "Chemistry": {
+        "correct": 74,
+        "total": 93,
+        "accuracy": 0.7956989247311828
+      },
+      "Biology": {
+        "correct": 16,
+        "total": 19,
+        "accuracy": 0.8421052631578947
+      }
+    }
+  },
+  "swift-adapter": {
+    "arm": "swift-adapter",
+    "total": 198,
+    "completed": 198,
+    "errors": 0,
+    "correct": 177,
+    "accuracy": 0.8939393939393939,
+    "parse_failures": 0,
+    "empty_answers": 0,
+    "thinking_sum": 725397,
+    "thinking_mean": 3663.621212121212,
+    "thinking_p50": 1467,
+    "thinking_p95": 12305,
+    "response_sum": 46948,
+    "response_mean": 237.11111111111111,
+    "response_p50": 218,
+    "response_p95": 470,
+    "decode_p50": 62.6,
+    "decode_p95": 69.2,
+    "prefill_p50": 185.7,
+    "prefill_p95": 275.8,
+    "finish_reasons": {
+      "stop": 198
+    },
+    "domains": {
+      "Physics": {
+        "correct": 84,
+        "total": 86,
+        "accuracy": 0.9767441860465116
+      },
+      "Chemistry": {
+        "correct": 77,
+        "total": 93,
+        "accuracy": 0.8279569892473119
+      },
+      "Biology": {
+        "correct": 16,
+        "total": 19,
+        "accuracy": 0.8421052631578947
+      }
+    }
+  }
+}

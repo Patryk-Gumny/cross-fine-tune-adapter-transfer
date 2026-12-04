@@ -1,0 +1,41 @@
+{
+  "total": 198,
+  "completed": 198,
+  "errors": 0,
+  "correct": 177,
+  "accuracy": 0.8939393939393939,
+  "parse_failures": 0,
+  "empty_answers": 0,
+  "thinking_tokens_sum": 725397,
+  "thinking_tokens_mean": 3663.621212121212,
+  "thinking_tokens_p50": 1467,
+  "thinking_tokens_p95": 12305,
+  "response_tokens_sum": 46948,
+  "response_tokens_mean": 237.11111111111111,
+  "response_tokens_p50": 218,
+  "response_tokens_p95": 470,
+  "decode_tok_s_p50": 62.6,
+  "decode_tok_s_p95": 69.2,
+  "prefill_tok_s_p50": 185.7,
+  "prefill_tok_s_p95": 275.8,
+  "finish_reasons": {
+    "stop": 198
+  },
+  "domains": {
+    "Physics": {
+      "correct": 84,
+      "total": 86,
+      "accuracy": 0.9767441860465116
+    },
+    "Chemistry": {
+      "correct": 77,
+      "total": 93,
+      "accuracy": 0.8279569892473119
+    },
+    "Biology": {
+      "correct": 16,
+      "total": 19,
+      "accuracy": 0.8421052631578947
+    }
+  }
+}
