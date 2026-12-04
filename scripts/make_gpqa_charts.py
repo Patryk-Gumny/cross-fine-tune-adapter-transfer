@@ -69,8 +69,6 @@ def bar(ax, vals, title, ylabel, fmt="{:.1f}", ylim=None):
 fig, ax = plt.subplots(figsize=(7.6, 4.4))
 acc = [100*summary[a]["accuracy"] for a in ARMS]
 bar(ax, acc, "GPQA Diamond accuracy — 198 questions", "accuracy (%)", "{:.1f}", (80, 93))
-for i, a in enumerate(ARMS):
-    ax.annotate(f"{summary[a]['correct']}/198", (i, acc[i]+0.25), ha="center", va="bottom", fontsize=8)
 save(fig, "01-accuracy.png")
 
 # 2 thinking mean + p50
