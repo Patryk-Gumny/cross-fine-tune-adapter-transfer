@@ -181,7 +181,7 @@ fig.tight_layout(rect=(0, 0, 1, 0.95))
 save(fig, "00-dashboard.png")
 
 # CSV
-with (OUT / "gpqa-summary.csv").open("w", newline="", encoding="utf-8") as f:
+with (ROOT / "gpqa-summary.csv").open("w", newline="", encoding="utf-8") as f:
     w = csv.writer(f)
     w.writerow(["arm", "correct", "total", "accuracy", "thinking_mean", "thinking_p50", "thinking_p95",
                 "response_mean", "decode_p50", "prefill_p50", "errors", "parse_failures"])
