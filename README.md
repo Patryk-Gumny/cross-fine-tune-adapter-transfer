@@ -5,7 +5,7 @@
 **PDF:** [cross-fine-tune-adapter-transfer.pdf](cross-fine-tune-adapter-transfer.pdf)  
 **Status:** Preprint / independent technical report, not peer reviewed
 
-This repository contains the GPQA Diamond study of a 268 MiB **looped adapter** — [alesha-pro/Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) — trained for Qwen3.8-Flash-Next and applied unchanged to the Swift fine-tune of the same model family. Qwen base and Qwen + adapter are reference controls; the primary comparison is Swift base against Swift + adapter.
+This repository contains the GPQA Diamond study of **cross-fine-tune transfer for a looped adapter**: a 268 MiB [alesha-pro/Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) adapter trained for Qwen3.8-Flash-Next was applied unchanged to the Swift fine-tune of the same model family. Qwen base and Qwen + adapter are reference controls; the primary comparison is Swift base against Swift + adapter.
 
 ## Headline result
 

@@ -1,6 +1,6 @@
 # Cross-Fine-Tune Adapter Transfer
 
-### Reusing a Qwen3.8-Flash-Next looped adapter on the Swift fine-tune, evaluated on GPQA Diamond
+### Testing cross-fine-tune transfer of a Qwen3.8-Flash-Next looped adapter to the Swift fine-tune, evaluated on GPQA Diamond
 
 **Author:** Patryk Gumny  
 **Date:** 2026-12-04  
@@ -11,9 +11,7 @@
 
 ## Abstract
 
-Can an adapter trained for a base model be applied to a different fine-tune of the same model family without retraining, and does it retain its intended effect?
-
-This study evaluated a 268 MiB looped adapter trained for Qwen3.8-Flash-Next, applied unchanged to the **Swift** fine-tune. The primary comparison is Swift base versus Swift + adapter; Qwen base and Qwen + adapter are reference controls. All four arms answered the same 198 GPQA Diamond questions with thinking enabled, temperature 0, one epoch and a 16K output ceiling.
+Can a looped adapter trained for one fine-tune be transferred to a different fine-tune of the same model family without retraining, and does it retain its intended effect? This study tested that cross-fine-tune case using the 268 MiB Looped-Qwen3.8-Flash-Next adapter, trained for Qwen3.8-Flash-Next and applied unchanged to the **Swift** fine-tune. The primary comparison is Swift base versus Swift + adapter; Qwen base and Qwen + adapter are reference controls. All four arms answered the same 198 GPQA Diamond questions with thinking enabled, temperature 0, one epoch and a 16K output ceiling.
 
 Swift + adapter reached **89.4%** (177/198), compared with **86.4%** (171/198) for Swift base. The adapter therefore improved the Swift fine-tune by **+3.0 percentage points** while reducing mean thinking tokens by **13.4%** (4,230 → 3,664). Against the Qwen base reference, Swift + adapter was **1.0 point lower** while using **33.8% fewer mean thinking tokens** and **63.1% fewer median thinking tokens**.
 
@@ -23,13 +21,15 @@ All 792 generations completed normally: no crashes, no empty answers, no gibberi
 
 ## 1. Question
 
+This study tests whether a **looped adapter** can be moved across fine-tunes — the cross-fine-tune case — rather than only whether it loads or works on the checkpoint it was trained for.
+
 Adapters are usually coupled to the checkpoint they were trained on. The coupling is often implicit: a low-rank adapter is a set of matrices, and whether it works on another checkpoint depends on architecture, tensor geometry, layer placement, quantization and representational similarity.
 
 The practical question is:
 
-> If an adapter was trained for the base model, can it be used on a different fine-tune of that model without retraining, and does it still improve the model?
+> If a looped adapter was trained for one fine-tune, can it be transferred to a different fine-tune without retraining, and does it still improve the model?
 
-This report focuses on **Swift + adapter**, using the [Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) adapter. The Qwen arms are controls: Qwen base establishes the reference ceiling, and Qwen + adapter shows the adapter's effect on the checkpoint family it was trained for.
+This report focuses on **Swift + adapter**, using the [Looped-Qwen3.8-Flash-Next](https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next) adapter. The transfer under test is from the checkpoint the adapter was trained for (Qwen3.8-Flash-Next) to a different fine-tune (Swift). The Qwen arms are controls: Qwen base establishes the reference ceiling, and Qwen + adapter shows the adapter's effect on the checkpoint family it was trained for.
 
 ---
 
@@ -45,7 +45,7 @@ This report focuses on **Swift + adapter**, using the [Looped-Qwen3.8-Flash-Next
 - Trained for: Qwen3.8-Flash-Next
 - Applied unchanged to Swift; no Swift-specific training, fine-tuning or layer replacement
 
-This is a looped, recurrent-depth adapter: it is applied over two recurrent passes. Base arms use one pass. The adapter does not change tokenizer, vocabulary, quantization format, router top-k, sampler or acceptance policy.
+This is a looped, recurrent-depth adapter: it is applied over two recurrent passes. Base arms use one pass. The experiment tests its cross-fine-tune transfer when applied to Swift. The adapter does not change tokenizer, vocabulary, quantization format, router top-k, sampler or acceptance policy.
 
 ### 2.2 Checkpoints
 
@@ -317,7 +317,7 @@ Windows 11 26100, i9-14900K, 64 GB, RX 7900 XTX 24 GB, ROCm 10.2.0a20260930, cla
 
 ## 9. Conclusion
 
-A looped adapter trained for Qwen3.8-Flash-Next ran on the Swift fine-tune without retraining and without breaking. On all 198 GPQA Diamond questions it:
+This study tested cross-fine-tune transfer of a looped adapter. The test passed: an adapter trained for Qwen3.8-Flash-Next ran on the Swift fine-tune without retraining and without breaking. On all 198 GPQA Diamond questions it:
 
 - produced coherent answers;
 - improved Swift base by **+3.0 accuracy points**;
