@@ -2,6 +2,7 @@
 
 **Author:** Patryk Gumny  
 **Paper:** [Cross-Fine-Tune Adapter Transfer](WHITE-PAPER.md)  
+**PDF:** [cross-fine-tune-adapter-transfer.pdf](cross-fine-tune-adapter-transfer.pdf)  
 **Status:** Preprint / independent technical report, not peer reviewed
 
 This repository contains the GPQA Diamond study of a 268 MiB loop adapter trained for Qwen3.8-Flash-Next and applied unchanged to the Swift fine-tune of the same model family. Qwen base and Qwen + adapter are reference controls; the primary comparison is Swift base against Swift + adapter.
@@ -22,12 +23,14 @@ All 792 generations finished normally: no crashes, empty answers, gibberish flag
 ## Layout
 
 ```text
-WHITE-PAPER.md              paper
+WHITE-PAPER.md              paper source
+cross-fine-tune-adapter-transfer.pdf  rendered paper
 results/                    per-arm results, summaries and supporting report
 charts/                     generated charts
 scripts/gpqa_strata.py      local GPQA runner
 scripts/analyze_gpqa.py     aggregation
 scripts/make_gpqa_charts.py chart generation
+scripts/build_pdf.py        PDF build
 data/                       place the local GPQA CSV here (not redistributed)
 ```
 
@@ -39,6 +42,7 @@ The per-arm result files are already included, so the charts can be rebuilt with
 python -m pip install -r requirements.txt
 python scripts/analyze_gpqa.py
 python scripts/make_gpqa_charts.py
+python scripts/build_pdf.py
 ```
 
 ## Rerun the benchmark
